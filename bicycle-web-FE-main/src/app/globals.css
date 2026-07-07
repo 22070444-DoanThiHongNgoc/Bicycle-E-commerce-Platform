@@ -1,0 +1,246 @@
+@import 'tailwindcss';
+
+/* Root Variables */
+:root {
+  --background: #F2D8EE;       /* tím nhạt */
+  --foreground: #8B278C;       /* tím đậm */
+  --card: #FFFFFF;             /* trắng */
+  --card-foreground: #8B278C;  /* tím đậm */
+  --popover: #FFFFFF;
+  --popover-foreground: #8B278C;
+  --primary: #8B278C;          /* tím đậm */
+  --primary-foreground: #FFFFFF;
+  --secondary: #B673BF;        /* tím trung */
+  --secondary-foreground: #FFFFFF;
+  --accent: #D2A0D9;           /* tím sáng */
+  --accent-foreground: #8B278C;
+  --destructive: #D46DCC;      /* dùng màu hồng tím cho destructive */
+  --destructive-foreground: #FFFFFF;
+  --border: #B673BF;
+  --input: #F2D8EE;
+  --ring: #8B278C;
+  --chart-1: #8B278C;
+  --chart-2: #B673BF;
+  --chart-3: #D2A0D9;
+  --chart-4: #D4ADD9;
+  --chart-5: #F2D8EE;
+  --radius: 0.625rem;
+  --sidebar: #F2D8EE;
+  --sidebar-foreground: #8B278C;
+  --sidebar-primary: #8B278C;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #D2A0D9;
+  --sidebar-accent-foreground: #8B278C;
+  --sidebar-border: #B673BF;
+  --sidebar-ring: #8B278C;
+}
+
+/* KATACHI Design System Colors */
+:root {
+  --color-neutral-50: #fafafa;
+  --color-neutral-100: #f5f5f5;
+  --color-neutral-200: #e5e5e5;
+  --color-neutral-300: #d4d4d4;
+  --color-neutral-400: #a3a3a3;
+  --color-neutral-500: #737373;
+  --color-neutral-600: #525252;
+  --color-neutral-700: #404040;
+  --color-neutral-800: #262626;
+  --color-neutral-900: #0b0b0b;
+
+  --color-brand-50: #F2D8EE;
+  --color-brand-100: #D4ADD9;
+  --color-brand-200: #D2A0D9;
+  --color-brand-300: #B673BF;
+  --color-brand-400: #8B278C;
+  --color-brand-500: #8B278C;
+  --color-brand-600: #8B278C;
+  --color-brand-700: #8B278C;
+}
+
+/* Base Styles */
+*,
+::after,
+::before,
+::backdrop,
+::file-selector-button {
+  border-color: var(--border, #B673BF);
+}
+
+button:not(:disabled),
+[role="button"]:not(:disabled) {
+  cursor: pointer;
+}
+
+body {
+  font-family: Outfit, sans-serif;
+  background-color: var(--background);
+  color: var(--foreground);
+  position: relative;
+  z-index: 1;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+/* Container Utilities */
+.container-custom {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.container-wide {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* Glass Morphism Effects */
+.glass-panel {
+  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.blur-backdrop {
+  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* Texture Effects */
+.grain-texture {
+  background-image: radial-gradient(circle at 1px 1px, rgba(11, 11, 11, 0.15) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+/* Animation Keyframes */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Animation Classes */
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-float-slow { animation: float 8s ease-in-out infinite; }
+.animate-fade-in-up { animation: fadeInUp 0.6s ease-out; }
+.animate-fade-in-down { animation: fadeInDown 0.6s ease-out; }
+.animate-scale-in { animation: scaleIn 0.5s ease-out; }
+
+/* Performance optimizations */
+.will-change-transform { will-change: transform; }
+.will-change-opacity { will-change: opacity; }
+.will-change-scroll { will-change: scroll-position; }
+
+/* No Scrollbar Utility */
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--color-neutral-300);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-neutral-400); }
+
+/* Focus visible utility */
+.focus-visible {
+  outline: 2px solid var(--color-brand-400);
+  outline-offset: 2px;
+}
+
+/* Form Input Styles */
+.input-katachi {
+  width: 100%;
+  padding: 12px 16px;
+  background: rgba(242, 216, 238, 0.5);
+  border: 1px solid #B673BF;
+  border-radius: 12px;
+  font-size: 14px;
+  color: #8B278C;
+  transition: all 0.2s;
+  backdrop-filter: blur(8px);
+}
+.input-katachi::placeholder { color: #B673BF; }
+.input-katachi:focus {
+  outline: none;
+  border-color: #8B278C;
+  box-shadow: 0 0 0 3px rgba(139, 39, 140, 0.1);
+}
+
+/* Buttons */
+.btn-katachi {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  background-color: #F2D8EE;
+  color: #8B278C;
+  border-radius: 12px;
+  font-weight: 500;
+  transition: all 0.2s;
+  border: none;
+  cursor: pointer;
+}
+.btn-katachi:hover { background-color: #D4ADD9; }
+.btn-katachi:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(139, 39, 140, 0.2);
+}
+
+/* Menu Items */
+.menu-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 12px;
+  padding: 8px 12px;
+  font-weight: 500;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.menu-item-active {
+  background-color: #F2D8EE;
+  color: #8B278C;
+}
+.menu-item-inactive {
+  color: #374151;
+  transition: all 0.2s;
+}
+.menu-item-inactive:hover { background-color: #f3e8f6; }
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .animate-float,
+  .animate-float-slow,
+  .animate-fade-in-up,
+  .animate-fade-in-down,
+  .animate-scale-in { animation: none !important; }
+}
